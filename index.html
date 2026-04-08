@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pirate AI Image Generator 🏴‍☠️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="text-gray-200 min-h-screen p-4">
+
+  <!-- خلفية ضبابية -->
+  <div class="fixed inset-0 -z-10 bg-black/70"></div>
+
+  <div class="max-w-3xl mx-auto mt-10">
+    <!-- الرأس -->
+    <div class="text-center mb-8 relative">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-[#d4af37] drop-shadow-lg mb-2 pirate-font">
+        🏴‍☠️ Pirate AI Gen
+      </h1>
+      <p class="text-gray-300 text-lg">أبحر في عالم الخيال.. بدون قيود!</p>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="glass-panel p-6 rounded-2xl shadow-2xl border border-[#d4af37]/30 mb-8 relative overflow-hidden">
+      <!-- زخرفة ذهبية -->
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent opacity-50"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- وصف الصورة -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-bold text-[#d4af37] mb-2">وصف الكنز (Prompt)</label>
+          <input type="text" id="promptInput" placeholder="صف ما تريد رؤيته بدقة (بالإنجليزية)..." 
+            class="w-full p-4 rounded-xl bg-black/40 border border-gray-600 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] text-white outline-none transition placeholder-gray-500"
+            value="A majestic pirate ship sailing in a galaxy ocean, cosmic style">
+        </div>
+
+        <!-- اختيار الموديل -->
+        <div>
+          <label class="block text-sm font-bold text-[#d4af37] mb-2">الموديل (السفينة)</label>
+          <select id="modelSelect" class="w-full p-3 rounded-xl bg-black/40 border border-gray-600 text-white focus:border-[#d4af37] outline-none">
+            <option value="flux">Flux (جودة خرافية - بطيء)</option>
+            <option value="turbo">Turbo (سرعة البرق)</option>
+            <option value="midjourney">Midjourney Style</option>
+            <option value="anime">Anime (أنمي)</option>
+            <option value="3d-render">3D Render (ثلاثي الأبعاد)</option>
+          </select>
+        </div>
+
+        <!-- اختيار الأبعاد -->
+        <div>
+          <label class="block text-sm font-bold text-[#d4af37] mb-2">الأبعاد (الخريطة)</label>
+          <select id="ratioSelect" class="w-full p-3 rounded-xl bg-black/40 border border-gray-600 text-white focus:border-[#d4af37] outline-none">
+            <option value="1024x1024">مربع (1:1)</option>
+            <option value="768x1024">طولي (بورتريه)</option>
+            <option value="1280x720">عريض (لليوتيوب/سطح المكتب)</option>
+            <option value="1080x1920">ستوري (للهاتف)</option>
+          </select>
+        </div>
+
+        <!-- زر التوليد -->
+        <div class="md:col-span-2 mt-2">
+          <button id="generateBtn" class="w-full bg-gradient-to-r from-[#b45309] to-[#d4af37] hover:from-[#d4af37] hover:to-[#b45309] text-black font-extrabold text-xl py-4 px-6 rounded-xl shadow-lg transition transform hover:scale-[1.02] active:scale-95 border border-[#fcd34d]/50">
+            🏴‍☠️ استخراج الكنز (توليد)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- منطقة النتائج -->
+    <div id="statusMsg" class="text-center text-[#d4af37] mb-6 hidden font-bold animate-pulse">
+      🦜 جاري إحضار الغنيمة من السيرفر...
+    </div>
+    
+    <!-- النتيجة -->
+    <div id="resultContainer" class="hidden relative rounded-2xl overflow-hidden border-2 border-[#d4af37]/50 shadow-2xl bg-black/50 min-h-[300px]">
+      <div id="imageWrapper" class="relative w-full h-full flex items-center justify-center">
+        <!-- الصورة ستظهر هنا -->
+      </div>
+      
+      <!-- أدوات التحكم بالصورة -->
+      <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent flex justify-between items-end opacity-0 hover:opacity-100 transition-opacity duration-300" id="imageControls">
+         <span class="text-xs text-gray-400 font-mono" id="seedDisplay"></span>
+         <a id="downloadLink" href="#" target="_blank" class="bg-[#d4af37] text-black font-bold py-2 px-6 rounded-full hover:bg-white transition flex items-center gap-2">
+           <span>تحميل HD</span>
+           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+         </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
